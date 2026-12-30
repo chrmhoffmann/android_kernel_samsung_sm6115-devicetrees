@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy Tab A7 (SM-T500 / SM-T505, gta4l) board overlay.
+ *
+ * Based on bengal-qrd, with the board values of the stock device tree used
+ * by the 4.19 kernel. Display, touch, audio, camera, NFC, fingerprint and AFC
+ * are not described yet.
+ */
+/dts-v1/;
+/plugin/;
+
+#include "bengal-qrd.dtsi"
+#include "bengal-pmi632.dtsi"
+#include "bengal-thermal-pmi632-overlay.dtsi"
+#include <dt-bindings/iio/qti_power_supply_iio.h>
+
+/ {
+	model = "Qualcomm Technologies, Inc. Bengal QRD";
+	compatible = "qcom,bengal-qrd", "qcom,bengal", "qcom,qrd";
+	qcom,board-id = <0x1000B 0>;
+};
+
+&soc {
+	gta4l_batterydata: qcom,gta4l-battery-data {
+		qcom,batt-id-range-pct = <15>;
+		#include "gta4l-batterydata.dtsi"
+	};
+};
+
+&qusb_phy0 {
+	qcom,qusb-phy-init-seq = <0xf8 0x80
+				0x30 0x84
+				0x81 0x88
+				0xc7 0x8c
+				0x30 0x08
+				0x79 0x0c
+				0x21 0x10
+				0x14 0x9c
+				0x80 0x04
+				0x9f 0x1c
+				0x00 0x18>;
+};
+
+/* gta4l boots from eMMC and does not wire up the UFS reset GPIO */
+&ufshc_mem {
+	/delete-property/ reset-gpios;
+	/delete-property/ reset-names;
+	status = "disabled";
+};
+
+&ufsphy_mem {
+	status = "disabled";
+};
+
+/* The battery NTC needs its own conversion table */
+&pmi632_vadc {
+	bat_therm_30k {
+		samsung,gta4l-batt-therm;
+	};
+};
+
+&pmi632_qg {
+	status = "ok";
+	#io-channel-cells = <1>;
+	io-channels = <&pmi632_vadc ADC5_BAT_THERM_30K_PU>,
+		      <&pmi632_vadc ADC5_BAT_ID_100K_PU>,
+		      <&pmi632_charger PSY_IIO_INPUT_CURRENT_LIMITED>,
+		      <&pmi632_charger PSY_IIO_RECHARGE_SOC>,
+		      <&pmi632_charger PSY_IIO_FORCE_RECHARGE>,
+		      <&pmi632_charger PSY_IIO_CHARGE_DONE>;
+	io-channel-names = "batt-therm",
+			   "batt-id",
+			   "input_current_limited",
+			   "recharge_soc",
+			   "force_recharge",
+			   "charge_done";
+	qcom,battery-data = <&gta4l_batterydata>;
+	qcom,qg-iterm-ma = <400>;
+	qcom,s3-entry-ibat-ua = <18000>;
+	qcom,s3-exit-ibat-ua = <38000>;
+	qcom,hold-soc-while-full;
+	qcom,linearize-soc;
+	qcom,qg-use-s7-ocv;
+};
+
+&pmi632_charger {
+	status = "ok";
+	#io-channel-cells = <1>;
+	io-channels = <&pmi632_vadc ADC5_USB_IN_V_16>,
+		      <&pmi632_vadc ADC5_USB_IN_I>,
+		      <&pmi632_vadc ADC5_CHG_TEMP>,
+		      <&pmi632_vadc ADC5_DIE_TEMP>,
+		      <&pmi632_qg PSY_IIO_RESISTANCE_ID>,
+		      <&pmi632_qg PSY_IIO_VOLTAGE_NOW>,
+		      <&pmi632_qg PSY_IIO_TEMP>,
+		      <&pmi632_qg PSY_IIO_CAPACITY>,
+		      <&pmi632_qg PSY_IIO_VOLTAGE_OCV>,
+		      <&pmi632_qg PSY_IIO_VOLTAGE_AVG>,
+		      <&pmi632_qg PSY_IIO_DEBUG_BATTERY>,
+		      <&pmi632_qg PSY_IIO_REAL_CAPACITY>,
+		      <&pmi632_qg PSY_IIO_CC_SOC>,
+		      <&pmi632_qg PSY_IIO_CURRENT_NOW>,
+		      <&pmi632_qg PSY_IIO_VOLTAGE_MAX>,
+		      <&pmi632_qg PSY_IIO_CHARGE_FULL>,
+		      <&pmi632_qg PSY_IIO_CHARGE_COUNTER>,
+		      <&pmi632_qg PSY_IIO_CYCLE_COUNT>,
+		      <&pmi632_qg PSY_IIO_CHARGE_FULL_DESIGN>,
+		      <&pmi632_qg PSY_IIO_TIME_TO_FULL_NOW>;
+	io-channel-names = "usb_in_voltage",
+			   "usb_in_current",
+			   "chg_temp",
+			   "die_temp",
+			   "resistance_id",
+			   "voltage_now",
+			   "temp",
+			   "capacity",
+			   "voltage_ocv",
+			   "voltage_avg",
+			   "debug_battery",
+			   "real_capacity",
+			   "cc_soc",
+			   "current_now",
+			   "voltage_max",
+			   "charge_full",
+			   "charge_counter",
+			   "cycle_count",
+			   "charge_full_design",
+			   "time_to_full_now";
+	qcom,battery-data = <&gta4l_batterydata>;
+	qcom,suspend-input-on-debug-batt;
+	qcom,sw-jeita-enable;
+	qcom,step-charging-enable;
+	/* SMB1355 only */
+	qcom,sec-charger-config = <2>;
+	qcom,hvdcp2-max-icl-ua = <1650000>;
+	dpdm-supply = <&qusb_phy0>;
+	qcom,charger-temp-max = <800>;
+	qcom,smb-temp-max = <800>;
+	qcom,auto-recharge-soc = <90>;
+	qcom,flash-disable-soc = <10>;
+	qcom,fcc-max-ua = <3000000>;
+	qcom,usb-icl-ua = <1550000>;
+	qcom,otg-cl-ua = <1000000>;
+	qcom,fv-max-uv = <4400000>;
+	qcom,chg-term-src = <1>;
+	qcom,chg-term-current-ma = <(-150)>;
+	qcom,connector-internal-pull-kohm = <30>;
+	qcom,auto-recharge-vbat-mv = <4000000>;
+	qcom,float-option = <1>;
+	qcom,thermal-mitigation = <4200000 3500000 3000000
+			2500000 2000000 1500000 1000000 500000>;
+};
+
+&usb0 {
+	extcon = <&pmi632_charger>, <&eud>;
+};
+
+&qupv3_se1_i2c {
+	status = "ok";
+	#include "smb1355.dtsi"
+};
+
+&smb1355 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&smb_int_default>;
+	interrupt-parent = <&tlmm>;
+	interrupts = <105 IRQ_TYPE_LEVEL_LOW>;
+	status = "ok";
+};
+
+&smb1355_charger {
+	pinctrl-names = "default";
+	pinctrl-0 = <&smb_en_default &pmi632_sense_default &pmi632_ctm_default>;
+	qcom,parallel-mode = <1>;
+	qcom,disable-ctm;
+	qcom,hw-die-temp-mitigation;
+	status = "ok";
+};
