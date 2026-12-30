@@ -3,8 +3,8 @@
  * Samsung Galaxy Tab A7 (SM-T500 / SM-T505, gta4l) board overlay.
  *
  * Based on bengal-qrd, with the board values of the stock device tree used
- * by the 4.19 kernel. Display, touch, audio, camera, NFC, fingerprint and AFC
- * are not described yet.
+ * by the 4.19 kernel. Display, touch, audio, camera, NFC and fingerprint are
+ * not described yet.
  */
 /dts-v1/;
 /plugin/;
@@ -24,6 +24,16 @@
 	gta4l_batterydata: qcom,gta4l-battery-data {
 		qcom,batt-id-range-pct = <15>;
 		#include "gta4l-batterydata.dtsi"
+	};
+
+	afc {
+		compatible = "gpio_afc";
+		afc_switch_gpio = <&pm6125_gpios 1 GPIO_ACTIVE_LOW>;
+		afc_data_gpio = <&tlmm 65 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default", "active", "sleep";
+		pinctrl-0 = <&afc_switch_default &afc_data_active>;
+		pinctrl-1 = <&afc_data_active>;
+		pinctrl-2 = <&afc_data_sleep>;
 	};
 };
 
@@ -85,6 +95,9 @@
 
 &pmi632_charger {
 	status = "ok";
+	samsung,cw2017-gauge;
+	samsung,afc;
+	qcom,disable-suspend-on-collapse;
 	#io-channel-cells = <1>;
 	io-channels = <&pmi632_vadc ADC5_USB_IN_V_16>,
 		      <&pmi632_vadc ADC5_USB_IN_I>,
@@ -158,6 +171,55 @@
 &qupv3_se1_i2c {
 	status = "ok";
 	#include "smb1355.dtsi"
+};
+
+&qupv3_se2_i2c {
+	status = "ok";
+
+	cw2017-fuelgauge@63 {
+		compatible = "cellwise,cw2017";
+		reg = <0x63>;
+		irq-gpio = <&tlmm 97 0>;
+	};
+};
+
+&pm6125_gpios {
+	afc_switch_default: afc_switch_default {
+		pins = "gpio1";
+		function = "normal";
+		power-source = <0>;
+		output-low;
+		input-disable;
+	};
+};
+
+&tlmm {
+	afc_data_active: afc_data_active {
+		mux {
+			pins = "gpio65";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio65";
+			drive-strength = <16>;
+			bias-disable;
+		};
+	};
+
+	afc_data_sleep: afc_data_sleep {
+		mux {
+			pins = "gpio65";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio65";
+			drive-strength = <16>;
+			bias-disable;
+			input-enable;
+		};
+	};
 };
 
 &smb1355 {
