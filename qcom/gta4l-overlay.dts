@@ -14,6 +14,14 @@
 #include "bengal-thermal-pmi632-overlay.dtsi"
 #include "display/gta4l-sde-display.dtsi"
 #include <dt-bindings/iio/qti_power_supply_iio.h>
+#include <dt-bindings/clock/qcom,gcc-sm6115.h>
+#include <dt-bindings/clock/qcom,rpmcc.h>
+#include <dt-bindings/clock/qcom,sm6115-gpucc.h>
+#include <dt-bindings/interconnect/qcom,bengal.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include "gpu/bengal-gpu.dtsi"
+#include "gpu/bengal-gpu-pwrlevels.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
