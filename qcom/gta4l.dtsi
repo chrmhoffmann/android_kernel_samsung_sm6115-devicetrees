@@ -50,3 +50,24 @@
 &L23A {
 	regulator-always-on;
 };
+
+/*
+ * The bootloader looks for the touch chips below this path and removes "status"
+ * from the one that matches the panel. The kernel does not use these nodes, the
+ * touch drivers check the panel themselves.
+ */
+&soc {
+	spi@4a80000 {
+		focaltech@0 {
+			status = "disabled";
+		};
+
+		himax_ts@0 {
+			status = "disabled";
+		};
+
+		novatek@0 {
+			status = "disabled";
+		};
+	};
+};
