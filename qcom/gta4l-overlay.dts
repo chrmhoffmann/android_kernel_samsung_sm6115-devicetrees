@@ -3,7 +3,7 @@
  * Samsung Galaxy Tab A7 (SM-T500 / SM-T505, gta4l) board overlay.
  *
  * Based on bengal-qrd, with the board values of the stock device tree used
- * by the 4.19 kernel. Display, touch, audio, camera, NFC and fingerprint are
+ * by the 4.19 kernel. Touch, audio, camera, NFC and fingerprint are
  * not described yet.
  */
 /dts-v1/;
@@ -12,6 +12,7 @@
 #include "bengal-qrd.dtsi"
 #include "bengal-pmi632.dtsi"
 #include "bengal-thermal-pmi632-overlay.dtsi"
+#include "display/gta4l-sde-display.dtsi"
 #include <dt-bindings/iio/qti_power_supply_iio.h>
 
 / {

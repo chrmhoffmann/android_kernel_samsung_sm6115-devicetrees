@@ -7,14 +7,15 @@
  */
 
 #include "bengal.dtsi"
+#include "display/bengal-sde.dtsi"
 
 /delete-node/ &ramoops_mem;
 
 &reserved_memory {
-	/* Bootloader framebuffer, must stay reserved until display takes over */
+	/* Bootloader framebuffer, the bootloader looks for this name */
 	cont_splash_memory: cont_splash_region@5c000000 {
 		no-map;
-		reg = <0x0 0x5c000000 0x0 0x01000000>;
+		reg = <0x0 0x5c000000 0x0 0x00f00000>;
 		label = "cont_splash_region";
 	};
 
@@ -49,6 +50,31 @@
 
 &L23A {
 	regulator-always-on;
+};
+
+&mdss_dsi_phy0 {
+	qcom,panel-allow-phy-poweroff;
+};
+
+/* GPIO 81 is the panel reset. The panels do not need a tearing effect pin. */
+&sde_dsi_active {
+	mux {
+		pins = "gpio81";
+	};
+
+	config {
+		pins = "gpio81";
+	};
+};
+
+&sde_dsi_suspend {
+	mux {
+		pins = "gpio81";
+	};
+
+	config {
+		pins = "gpio81";
+	};
 };
 
 /*

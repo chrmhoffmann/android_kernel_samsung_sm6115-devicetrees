@@ -1,0 +1,179 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&mdss_mdp {
+	dsi_hx83102e_inx_fhd_video: qcom,mdss_dsi_hx83102e_inx_fhd_video {
+		qcom,mdss-dsi-panel-name = "hx83102e inx fhd video mode dsi panel";
+		qcom,mdss-dsi-panel-type = "dsi_video_mode";
+		qcom,dsi-ctrl-num = <0>;
+		qcom,dsi-phy-num = <0>;
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-stream = <0>;
+		qcom,mdss-dsi-h-left-border = <0>;
+		qcom,mdss-dsi-h-right-border = <0>;
+		qcom,mdss-dsi-v-top-border = <0>;
+		qcom,mdss-dsi-v-bottom-border = <0>;
+		qcom,mdss-dsi-bpp = <24>;
+		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
+		qcom,mdss-dsi-underflow-color = <0xff>;
+		qcom,mdss-dsi-border-color = <0x00>;
+		qcom,mdss-dsi-h-sync-pulse = <0>;
+		qcom,mdss-dsi-traffic-mode = "non_burst_sync_event";
+		qcom,mdss-dsi-lane-map = "lane_map_0123";
+		qcom,mdss-dsi-bllp-eof-power-mode;
+		qcom,mdss-dsi-bllp-power-mode;
+		qcom,mdss-dsi-tx-eot-append;
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-lane-2-state;
+		qcom,mdss-dsi-lane-3-state;
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-lp11-init;
+		qcom,mdss-dsi-panel-orientation = "180";
+		qcom,mdss-dsi-bl-inverted-dbv;
+		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+		qcom,mdss-dsi-reset-sequence = <1 5 0 2 1 55>;
+		qcom,mdss-pan-physical-width-dimension = <135>;
+		qcom,mdss-pan-physical-height-dimension = <226>;
+		qcom,mdss-dsi-t-clk-post = <0x0e>;
+		qcom,mdss-dsi-t-clk-pre = <0x32>;
+		qcom,esd-check-enabled;
+		qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+		qcom,mdss-dsi-panel-status-command = [
+			14 01 00 01 00 00 01 0a
+			06 01 00 01 05 00 02 09 04
+			14 01 00 01 00 00 01 45
+		];
+		qcom,mdss-dsi-panel-status-command-state = "dsi_hs_mode";
+		qcom,mdss-dsi-panel-status-value = <0x9d 0x80 0x73 0x04 0x00 0x08>;
+		qcom,mdss-dsi-panel-status-read-length = <1 4 1>;
+		qcom,mdss-dsi-bl-min-level = <45>;
+		qcom,mdss-dsi-bl-max-level = <4095>;
+		qcom,mdss-brightness-max-level = <255>;
+		qcom,mdss-brightness-default-level = <131>;
+		qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+		qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
+		qcom,platform-reset-gpio = <&tlmm 81 0>;
+		/* The touch chip is reset together with the panel */
+		qcom,platform-reset-gpio-always-on;
+
+		qcom,mdss-dsi-display-timings {
+
+			timing@0 {
+				qcom,mdss-dsi-panel-width = <1200>;
+				qcom,mdss-dsi-panel-height = <2000>;
+				qcom,mdss-dsi-h-front-porch = <24>;
+				qcom,mdss-dsi-h-back-porch = <23>;
+				qcom,mdss-dsi-h-pulse-width = <20>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-back-porch = <38>;
+				qcom,mdss-dsi-v-front-porch = <44>;
+				qcom,mdss-dsi-v-pulse-width = <8>;
+				qcom,mdss-dsi-panel-framerate = <60>;
+				qcom,mdss-dsi-on-command = [
+					39 01 00 00 00 00 04 b9 83 10 2e
+					39 01 00 00 00 00 05 d1 67 0c ff 05
+					39 01 00 00 00 00 12 b1 10 fa af af 2b 2b a2 44
+					 59 38 38 38 38 22 21 15 00
+					39 01 00 00 00 00 03 d2 2b 2b
+					39 01 00 00 00 00 11 b2 00 b0 47 d0 00 2c 2c 2c
+					 00 00 00 00 15 20 d7 00
+					39 01 00 00 00 00 11 b4 88 64 01 01 88 64 68 50
+					 01 8e 01 58 00 ff 00 ff
+					39 01 00 00 00 00 08 ba 70 03 a8 85 b2 00 c0
+					39 01 00 00 00 00 04 bf fc 85 80
+					39 01 00 00 00 00 0f c0 23 23 22 11 a2 10 00 80
+					 00 00 08 00 63 63
+					39 01 00 00 00 00 02 c7 30
+					39 01 00 00 00 00 09 c8 00 04 04 00 00 82 13 ff
+					39 01 00 00 00 00 04 d0 07 04 05
+					39 01 00 00 00 00 2c d3 00 00 00 00 3c 04 00 0c
+					 0c 4b 40 44 4f 2b 2b 04 04 32 10 29 00 29 54 17
+					 fb 07 fb 32 10 10 00 10 00 00 21 38 01 55 21 38
+					 01 55 0f
+					39 01 00 00 00 00 2d d5 18 18 18 18 18 18 18 18
+					 18 18 18 18 18 18 18 18 18 18 27 26 25 24 1a 1a
+					 1b 1b 0b 0a 09 08 07 06 05 04 03 02 01 00 21 20
+					 18 18 18 18
+					39 01 00 00 00 00 2d d6 98 98 98 98 98 98 98 98
+					 98 98 98 98 98 98 98 98 18 18 26 27 20 21 1a 1a
+					 1b 1b 08 09 0a 0b 00 01 02 03 04 05 06 07 24 25
+					 18 18 18 18
+					39 01 00 00 00 00 2f e0 00 04 0b 11 19 2a 42 4a
+					 53 51 6e 77 81 93 95 a0 aa bd bb 59 5b 5f 65 00
+					 04 0b 11 19 2a 42 4a 53 51 6e 77 81 93 95 a0 aa
+					 bd be 5e 67 70 73
+					39 01 00 00 00 00 18 e7 12 13 02 02 55 00 0e 0e
+					 00 26 27 74 0d 73 01 27 00 00 00 00 17 00 68
+					39 01 00 00 00 00 02 bd 01
+					39 01 00 00 00 00 05 b1 01 9b 01 31
+					39 01 00 00 00 00 0b cb 80 36 12 16 c0 28 54 84
+					 02 34
+					39 01 00 00 00 00 0c d3 01 00 f8 00 00 11 10 00
+					 0a 00 01
+					39 01 00 00 00 00 08 e7 02 30 01 94 0d c4 0e
+					39 01 00 00 00 00 02 bd 02
+					39 01 00 00 00 00 07 b4 4e 00 33 11 33 88
+					39 01 00 00 00 00 04 bf f2 00 02
+					39 01 00 00 00 00 1d e7 fd 01 fd 01 00 00 24 00
+					 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+					 81 00 02 40
+					39 01 00 00 00 00 0d d8 ff ff fc 3f ff f0 ff ff
+					 fc 3f ff f0
+					39 01 00 00 00 00 02 bd 03
+					39 01 00 00 00 00 19 d8 aa aa aa aa aa a0 aa aa
+					 aa aa aa a0 ff ff fc 3f ff f0 ff ff fc 3f ff f0
+					39 01 00 00 00 00 02 bd 00
+					39 01 00 00 00 00 02 e9 cd
+					39 01 00 00 00 00 02 bb 01
+					39 01 00 00 00 00 02 e9 00
+					39 01 00 00 00 00 03 b8 40 00
+					39 01 00 00 00 00 02 bd 01
+					39 01 00 00 00 00 02 b8 15
+					39 01 00 00 00 00 02 bd 00
+					39 01 00 00 00 00 02 cc 02
+					39 01 00 00 00 00 03 e1 00 0a
+					39 01 00 00 00 00 02 53 2c
+					39 01 00 00 00 00 04 c9 00 0e 10
+					39 01 00 00 00 00 04 b9 00 00 00
+					05 01 00 00 46 00 02 11 00
+					05 01 00 00 14 00 02 29 00
+				];
+				qcom,mdss-dsi-off-command = [
+					05 01 00 00 14 00 02 28 00
+					05 01 00 00 46 00 02 10 00
+				];
+				qcom,mdss-dsi-dstb-command = [
+					05 01 00 00 14 00 02 28 00
+					05 01 00 00 46 00 02 10 00
+					39 01 00 00 00 00 04 b9 83 10 2e
+					15 01 00 00 00 00 02 b1 11
+				];
+				qcom,mdss-dsi-dstb-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-hx83102e-master-command = [
+					39 00 00 00 00 00 04 b9 83 10 2e
+					15 00 00 00 00 00 02 cc 02
+					39 00 00 00 00 00 05 b0 00 35 3c 0f
+					39 01 00 00 00 00 04 b9 00 00 00
+				];
+				qcom,mdss-dsi-hx83102e-client-command = [
+					05 00 00 00 00 00 02 20 00
+					05 01 00 00 00 00 02 38 00
+				];
+				qcom,mdss-dsi-hx83102e-master-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-hx83102e-client-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-panel-phy-timings = [
+					24 20 08 0a 07 02 04 a0
+					24 20 08 0a 07 02 04 a0
+					24 20 08 0a 07 02 04 a0
+					24 20 08 0a 07 02 04 a0
+					24 1d 08 0a 07 02 04 a0
+				];
+				qcom,display-topology = <1 0 1>;
+				qcom,default-topology-index = <0>;
+			};
+		};
+	};
+};
