@@ -36,6 +36,12 @@
 		pinctrl-1 = <&afc_data_active>;
 		pinctrl-2 = <&afc_data_sleep>;
 	};
+
+	/* Power of the secure element that TrustZone's keymaster uses */
+	guardianm {
+		compatible = "sec,guardianm";
+		sec,gpio_power = <&tlmm 112 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &qusb_phy0 {
