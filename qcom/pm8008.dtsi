@@ -8,6 +8,7 @@ pm8008_8: qcom,pm8008@8 {
 
 	interrupt-names = "pm8008";
 	qcom,periph-map = <0x09 0x24 0xc0 0xc1>;
+	status = "disabled";
 
 	pm8008_chip: qcom,pm8008-chip@900 {
 		compatible = "qcom,pm8008-chip";
@@ -46,6 +47,7 @@ pm8008_9: qcom,pm8008@9 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pm8008_gpio1_active>;
 
+	status = "disabled";
 	pm8008_regulators: qcom,pm8008-regulator {
 		compatible = "qcom,pm8008-regulator";
 		pm8008_en-supply = <&PM8008_EN>;
