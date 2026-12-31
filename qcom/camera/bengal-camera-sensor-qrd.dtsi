@@ -1,4 +1,4 @@
-#include <dt-bindings/clock/qcom,gcc-bengal.h>
+#include <dt-bindings/clock/qcom,gcc-sm6115.h>
 &soc {
 	led_flash_rear: qcom,camera-flash@0 {
 		cell-index = <0>;
