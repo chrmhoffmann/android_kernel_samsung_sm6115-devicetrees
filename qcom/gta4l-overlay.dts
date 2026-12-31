@@ -38,8 +38,11 @@
 	reg = <0x0 0x51400000 0x0 0x500000>;
 };
 
+/* The QG driver uses the first node with the name qcom,battery-data */
+/delete-node/ &mtp_batterydata;
+
 &soc {
-	gta4l_batterydata: qcom,gta4l-battery-data {
+	gta4l_batterydata: qcom,battery-data {
 		qcom,batt-id-range-pct = <15>;
 		#include "gta4l-batterydata.dtsi"
 	};
