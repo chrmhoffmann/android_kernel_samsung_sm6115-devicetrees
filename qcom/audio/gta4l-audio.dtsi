@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Audio of the Samsung Galaxy Tab A7 (gta4l), values from the device tree
+ * overlay of the stock kernel
+ */
+
+#include "bengal-audio-overlay.dtsi"
+
+&wcd937x_codec {
+	qcom,cdc-micbias1-mv = <2400>;
+	qcom,cdc-micbias2-mv = <2400>;
+	qcom,cdc-micbias3-mv = <2400>;
+};
+
+&soc {
+	cdc_pri_mi2s_gpios: msm_cdc_pinctrl_pri {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&lpi_i2s1_sck_active &lpi_i2s1_ws_active
+			     &lpi_i2s1_sd0_active &lpi_i2s1_sd1_active>;
+		pinctrl-1 = <&lpi_i2s1_sck_sleep &lpi_i2s1_ws_sleep
+			     &lpi_i2s1_sd0_sleep &lpi_i2s1_sd1_sleep>;
+	};
+};
+
+&bengal_snd {
+	qcom,model = "bengal-qrd-snd-card";
+	qcom,ext-disp-audio-rx = <0>;
+	qcom,audio-routing =
+		"AMIC1", "MIC BIAS1",
+		"MIC BIAS1", "Analog Mic1",
+		"AMIC2", "MIC BIAS2",
+		"MIC BIAS2", "Analog Mic2",
+		"AMIC3", "MIC BIAS3",
+		"MIC BIAS3", "Analog Mic3",
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"IN3_AUX", "AUX_OUT",
+		"SpkrMono WSA_IN", "AUX",
+		"TX SWR_MIC0", "ADC1_OUTPUT",
+		"TX SWR_MIC4", "ADC2_OUTPUT",
+		"TX SWR_MIC5", "ADC3_OUTPUT",
+		"TX SWR_MIC0", "VA_TX_SWR_CLK",
+		"TX SWR_MIC1", "VA_TX_SWR_CLK",
+		"TX SWR_MIC2", "VA_TX_SWR_CLK",
+		"TX SWR_MIC3", "VA_TX_SWR_CLK",
+		"TX SWR_MIC4", "VA_TX_SWR_CLK",
+		"TX SWR_MIC5", "VA_TX_SWR_CLK",
+		"TX SWR_MIC6", "VA_TX_SWR_CLK",
+		"TX SWR_MIC7", "VA_TX_SWR_CLK",
+		"TX SWR_MIC8", "VA_TX_SWR_CLK",
+		"TX SWR_MIC9", "VA_TX_SWR_CLK",
+		"TX SWR_MIC10", "VA_TX_SWR_CLK",
+		"TX SWR_MIC11", "VA_TX_SWR_CLK",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"TX_AIF1 CAP", "VA_TX_SWR_CLK",
+		"TX_AIF2 CAP", "VA_TX_SWR_CLK",
+		"TX_AIF3 CAP", "VA_TX_SWR_CLK",
+		"VA SWR_MIC0", "ADC1_OUTPUT",
+		"VA SWR_MIC4", "ADC2_OUTPUT",
+		"VA SWR_MIC5", "ADC3_OUTPUT";
+	qcom,msm-mbhc-gnd-swh = <0>;
+	qcom,pri-mi2s-gpios = <&cdc_pri_mi2s_gpios>;
+
+	/* The speakers are on primary MI2S, there is no WSA881x */
+	qcom,wsa-max-devs = <0>;
+};
+
+/delete-node/ &wsa881x_i2c_e;
+/delete-node/ &wsa881x_i2c_44;
+/delete-node/ &wsa881x_analog_reset_gpio;
+
+&qupv3_se1_i2c {
+	fs18xx@34 {
+		compatible = "foursemi,fs18xx";
+		reg = <0x34>;
+		fsm,position = "RTOP";
+	};
+
+	fs18xx@35 {
+		compatible = "foursemi,fs18xx";
+		reg = <0x35>;
+		fsm,position = "LTOP";
+	};
+
+	fs18xx@36 {
+		compatible = "foursemi,fs18xx";
+		reg = <0x36>;
+		fsm,position = "LBTM";
+	};
+
+	fs18xx@37 {
+		compatible = "foursemi,fs18xx";
+		reg = <0x37>;
+		fsm,position = "RBTM";
+	};
+};

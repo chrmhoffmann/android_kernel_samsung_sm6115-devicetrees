@@ -7,6 +7,12 @@
  */
 
 #include "bengal.dtsi"
+#include "audio/bengal-audio.dtsi"
+
+&aliases {
+	swr0 = &swr0;
+	swr1 = &swr1;
+};
 #include "display/bengal-sde.dtsi"
 
 /delete-node/ &ramoops_mem;
@@ -95,4 +101,62 @@
 			status = "disabled";
 		};
 	};
+};
+
+&q6core {
+	/delete-node/ cdc_dmic01_pinctrl;
+	/delete-node/ cdc_dmic23_pinctrl;
+};
+
+&lpi_tlmm {
+	/delete-node/ dmic01_clk_active;
+	/delete-node/ dmic01_clk_sleep;
+	/delete-node/ dmic01_data_active;
+	/delete-node/ dmic01_data_sleep;
+	/delete-node/ dmic23_clk_active;
+	/delete-node/ dmic23_clk_sleep;
+	/delete-node/ dmic23_data_active;
+	/delete-node/ dmic23_data_sleep;
+	/delete-node/ lpi_aux1_sck;
+	/delete-node/ lpi_aux1_sd0;
+	/delete-node/ lpi_aux1_sd1;
+	/delete-node/ lpi_aux1_ws;
+	/delete-node/ lpi_tdm1_sck;
+	/delete-node/ lpi_tdm1_sd0;
+	/delete-node/ lpi_tdm1_sd1;
+	/delete-node/ lpi_tdm1_ws;
+};
+
+&lpi_i2s1_sck_active {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&lpi_i2s1_sd0_active {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&lpi_i2s1_sd1_active {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&lpi_i2s1_ws_active {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&bengal_snd {
+	qcom,auxpcm-audio-intf = <1>;
+	qcom,mi2s-audio-intf = <1>;
+};
+
+&dai_mi2s0 {
+	qcom,msm-mi2s-rx-lines = <1>;
+	qcom,msm-mi2s-tx-lines = <2>;
 };
