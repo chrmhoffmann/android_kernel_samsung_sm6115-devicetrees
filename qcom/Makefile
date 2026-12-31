@@ -524,6 +524,9 @@ sdxbaagha-dtb-$(CONFIG_ARCH_SDXBAAGHA) += sdxbaagha-rumi.dtb \
 	sdxbaagha-cdp.dtb
 dtb-y += $(sdxbaagha-dtb-y)
 
+dtb-$(CONFIG_ARCH_BENGAL) += gta4l.dtb gta4l-overlay.dtbo
+DTC_FLAGS_gta4l := -@
+
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
 subdir-y        += audio bt camera data display eSE eva graphics mm mmrm nfc video wlan
