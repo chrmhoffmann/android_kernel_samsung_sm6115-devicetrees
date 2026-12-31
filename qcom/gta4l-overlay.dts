@@ -33,6 +33,11 @@
 	qcom,board-id = <0x1000B 0>;
 };
 
+/* TrustZone accepts the video firmware only at the address of the 4.19 kernel */
+&video_mem {
+	reg = <0x0 0x51400000 0x0 0x500000>;
+};
+
 &soc {
 	gta4l_batterydata: qcom,gta4l-battery-data {
 		qcom,batt-id-range-pct = <15>;
