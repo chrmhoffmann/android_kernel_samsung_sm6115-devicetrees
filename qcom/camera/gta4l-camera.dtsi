@@ -1,13 +1,19 @@
 /*
  * Cameras of the Samsung Galaxy Tab A7 (gta4l), values of the 4.19 kernel.
  *
- * Differences to bengal-qrd: load switches on GPIOs supply the sensors, the
- * front camera uses MCLK1 and CCI master 0.
+ * Differences to bengal-qrd: load switches on GPIOs supply the sensors instead
+ * of a PM8008, the front camera uses MCLK1 and CCI master 0.
  */
 #include "bengal-camera.dtsi"
 #include "bengal-camera-sensor-qrd.dtsi"
 
 &actuator_rear {
+	/delete-property/ cam_vaf-supply;
+	/delete-property/ regulator-names;
+	/delete-property/ rgltr-cntrl-support;
+	/delete-property/ rgltr-min-voltage;
+	/delete-property/ rgltr-max-voltage;
+	/delete-property/ rgltr-load-current;
 	gpio-no-mux = <0>;
 	pinctrl-names = "cam_default", "cam_suspend";
 	pinctrl-0 = <&cam_sensor_rear0_vaf_active>;
@@ -20,6 +26,14 @@
 };
 
 &eeprom_rear {
+	/delete-property/ cam_vio-supply;
+	/delete-property/ cam_vana-supply;
+	/delete-property/ cam_vdig-supply;
+	/delete-property/ cam_vaf-supply;
+	regulator-names = "cam_clk";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
 	pinctrl-0 = <&cam_sensor_mclk0_active
 			&cam_sensor_rear0_reset_active
 			&cam_sensor_rear0_pwdn_active
@@ -54,6 +68,13 @@
 };
 
 &eeprom_front {
+	/delete-property/ cam_vio-supply;
+	/delete-property/ cam_vana-supply;
+	/delete-property/ cam_vdig-supply;
+	regulator-names = "cam_clk";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
 	pinctrl-0 = <&cam_sensor_mclk1_active
 			&cam_sensor_front0_reset_active
 			&cam_sensor_front0_pwdn_active
@@ -89,8 +110,46 @@
 	clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
 };
 
+&actuator_rear_aux {
+	/delete-property/ cam_vaf-supply;
+	/delete-property/ regulator-names;
+	/delete-property/ rgltr-cntrl-support;
+	/delete-property/ rgltr-min-voltage;
+	/delete-property/ rgltr-max-voltage;
+	/delete-property/ rgltr-load-current;
+};
+
+&eeprom_rear_aux {
+	/delete-property/ cam_vio-supply;
+	/delete-property/ cam_vana-supply;
+	/delete-property/ cam_vdig-supply;
+	/delete-property/ cam_vaf-supply;
+	regulator-names = "cam_clk";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
+};
+
+&eeprom_rear_aux2 {
+	/delete-property/ cam_vio-supply;
+	/delete-property/ cam_vana-supply;
+	/delete-property/ cam_vdig-supply;
+	regulator-names = "cam_clk";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
+};
+
 &cam_cci0 {
 	qcom,cam-sensor0 {
+		/delete-property/ cam_vio-supply;
+		/delete-property/ cam_vana-supply;
+		/delete-property/ cam_vdig-supply;
+		/delete-property/ cam_vaf-supply;
+		regulator-names = "cam_clk";
+		rgltr-min-voltage = <0>;
+		rgltr-max-voltage = <0>;
+		rgltr-load-current = <0>;
 		csiphy-sd-index = <1>;
 		pinctrl-0 = <&cam_sensor_mclk0_active
 				&cam_sensor_rear0_reset_active
@@ -125,7 +184,25 @@
 			"CAM_VDIG0";
 	};
 
+	qcom,cam-sensor1 {
+		/delete-property/ cam_vio-supply;
+		/delete-property/ cam_vana-supply;
+		/delete-property/ cam_vdig-supply;
+		/delete-property/ cam_vaf-supply;
+		regulator-names = "cam_clk";
+		rgltr-min-voltage = <0>;
+		rgltr-max-voltage = <0>;
+		rgltr-load-current = <0>;
+	};
+
 	qcom,cam-sensor2 {
+		/delete-property/ cam_vio-supply;
+		/delete-property/ cam_vana-supply;
+		/delete-property/ cam_vdig-supply;
+		regulator-names = "cam_clk";
+		rgltr-min-voltage = <0>;
+		rgltr-max-voltage = <0>;
+		rgltr-load-current = <0>;
 		/delete-property/ gpio-custom1;
 		/delete-property/ gpio-custom2;
 		pinctrl-0 = <&cam_sensor_mclk1_active
@@ -161,6 +238,16 @@
 			"CAM_VDIG2";
 		cci-master = <0>;
 		clocks = <&gcc GCC_CAMSS_MCLK1_CLK>;
+	};
+
+	qcom,cam-sensor3 {
+		/delete-property/ cam_vio-supply;
+		/delete-property/ cam_vana-supply;
+		/delete-property/ cam_vdig-supply;
+		regulator-names = "cam_clk";
+		rgltr-min-voltage = <0>;
+		rgltr-max-voltage = <0>;
+		rgltr-load-current = <0>;
 	};
 };
 
