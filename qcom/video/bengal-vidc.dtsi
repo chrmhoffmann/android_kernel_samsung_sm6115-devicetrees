@@ -1,5 +1,5 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
-#include <dt-bindings/msm/msm-bus-ids.h>
+#include <dt-bindings/interconnect/qcom,bengal.h>
 
 &soc {
 	msm_vidc: qcom,vidc@5a00000 {
@@ -7,6 +7,13 @@
 		status = "ok";
 		reg = <0x5a00000 0x200000>;
 		interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_HIGH>;
+
+		/* Firmware */
+		memory-region = <&video_mem>;
+		pas-id = <9>;
+		interconnect-names = "crypto-ddr";
+		interconnects = <&system_noc MASTER_CRYPTO_CORE0
+				&bimc SLAVE_EBI_CH0>;
 
 		/* Supply */
 		venus-supply = <&gcc_venus_gdsc>;
@@ -31,8 +38,8 @@
 		bus_cnoc {
 			compatible = "qcom,msm-vidc,bus";
 			label = "cnoc";
-			qcom,bus-master = <MSM_BUS_MASTER_AMPSS_M0>;
-			qcom,bus-slave = <MSM_BUS_SLAVE_VENUS_CFG>;
+			interconnects = <&bimc MASTER_AMPSS_M0
+					&config_noc SLAVE_VENUS_CFG>;
 			qcom,mode = "performance";
 			qcom,bus-range-kbps = <1000 1000>;
 		};
@@ -40,8 +47,8 @@
 		venus_bus_ddr {
 			compatible = "qcom,msm-vidc,bus";
 			label = "venus-ddr";
-			qcom,bus-master = <MSM_BUS_MASTER_VIDEO_P0>;
-			qcom,bus-slave = <MSM_BUS_SLAVE_EBI_CH0>;
+			interconnects = <&mmnrt_virt MASTER_VIDEO_P0
+					&bimc SLAVE_EBI_CH0>;
 			qcom,mode  = "vidc-ar50-ddr";
 			qcom,bus-range-kbps = <1000 6500000>;
 		};
@@ -49,8 +56,8 @@
 		arm9_bus_ddr {
 			compatible = "qcom,msm-vidc,bus";
 			label = "venus-arm9-ddr";
-			qcom,bus-master = <MSM_BUS_MASTER_VIDEO_P0>;
-			qcom,bus-slave = <MSM_BUS_SLAVE_EBI_CH0>;
+			interconnects = <&mmnrt_virt MASTER_VIDEO_P0
+					&bimc SLAVE_EBI_CH0>;
 			qcom,mode = "performance";
 			qcom,bus-range-kbps = <1000 1000>;
 		};
