@@ -23,6 +23,7 @@
 #include "gpu/bengal-gpu.dtsi"
 #include "gpu/bengal-gpu-pwrlevels.dtsi"
 #include "wlan/bengal-cnss.dtsi"
+#include "bt/bengal-bt.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Bengal QRD";
